@@ -12,6 +12,7 @@ if (!mealDbIngredientImageBaseUrl) {
 const mealDbIngredientImageHost = new URL(mealDbIngredientImageBaseUrl).hostname;
 
 const nextConfig: NextConfig = {
+  htmlLimitedBots: /.*/,
   images: {
     remotePatterns: [
       {
