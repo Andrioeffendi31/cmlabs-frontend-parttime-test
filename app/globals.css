@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-manrope);
+  --font-heading: var(--font-dm-serif);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.82);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.3);
+  --radius-2xl: calc(var(--radius) * 1.75);
+  --radius-3xl: calc(var(--radius) * 2.25);
+}
+
+:root {
+  --background: oklch(0.975 0.012 95.5);
+  --foreground: oklch(0.23 0.021 52);
+  --card: oklch(0.985 0.01 94.5);
+  --card-foreground: oklch(0.23 0.021 52);
+  --popover: oklch(0.99 0.008 96);
+  --popover-foreground: oklch(0.23 0.021 52);
+  --primary: oklch(0.46 0.112 171.8);
+  --primary-foreground: oklch(0.98 0.01 96);
+  --secondary: oklch(0.93 0.025 95);
+  --secondary-foreground: oklch(0.23 0.021 52);
+  --muted: oklch(0.95 0.02 92);
+  --muted-foreground: oklch(0.48 0.027 54);
+  --accent: oklch(0.89 0.112 98.8);
+  --accent-foreground: oklch(0.27 0.028 50);
+  --destructive: oklch(0.58 0.24 27.5);
+  --border: oklch(0.86 0.018 93);
+  --input: oklch(0.9 0.016 92);
+  --ring: oklch(0.46 0.112 171.8 / 0.5);
+  --radius: 1rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply text-foreground;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-4 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+
+  .paper-panel {
+    background:
+      linear-gradient(to bottom right, oklch(0.985 0.01 95), oklch(0.968 0.013 95)),
+      radial-gradient(circle at 14% 10%, rgba(255, 255, 255, 0.4), transparent 26%);
+  }
+
+  .doodle-green {
+    background-color: #0b6b53;
+    background-image:
+      radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.08) 0 10%, transparent 11%),
+      radial-gradient(circle at 80% 78%, rgba(255, 255, 255, 0.07) 0 9%, transparent 10%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%),
+      linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%);
+    background-size: 140px 140px, 180px 180px, 30px 30px, 30px 30px;
+    background-position: 0 0, 0 0, 0 0, 15px 15px;
+  }
+
+  .doodle-yellow {
+    background-color: #f2de57;
+    background-image:
+      radial-gradient(circle at 22% 16%, rgba(0, 0, 0, 0.06) 0 6%, transparent 8%),
+      radial-gradient(circle at 72% 72%, rgba(0, 0, 0, 0.05) 0 8%, transparent 10%),
+      linear-gradient(115deg, rgba(255, 255, 255, 0.22), transparent 50%);
+  }
+
+  .editorial-divider {
+    @apply relative pl-22;
+  }
+
+  .editorial-divider::before {
+    content: "";
+    @apply absolute left-0 top-1/2 h-px w-16 bg-foreground/35;
+  }
+}
